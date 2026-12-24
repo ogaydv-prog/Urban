@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Сити Менеджмент | Новости урбанистики</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
+        .serif { font-family: 'Merriweather', Georgia, serif; }
+        .brand-red { background-color: #e5001c; }
+        .text-brand-red { color: #e5001c; }
+        .border-brand-red { border-color: #e5001c; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#fcfbf9] text-[#111111] dark:bg-[#0f1115] dark:text-[#f1f5f9] selection:bg-red-600 selection:text-white border-t-4 border-brand-red">
+
+    <!-- HEADER -->
+    <header class="bg-white dark:bg-[#161920] border-b border-stone-300 dark:border-slate-800 sticky top-0 z-40 shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="brand-red text-white font-extrabold px-3 py-1.5 text-lg sm:text-xl tracking-tighter serif shadow-sm inline-block whitespace-nowrap">
+                    The Сити Менеджмент
+                </a>
+                <div class="hidden md:block border-l border-stone-300 dark:border-slate-700 pl-4">
+                    <span class="text-xs font-bold tracking-widest text-stone-500 dark:text-slate-400 uppercase block" id="txt-hub-title">Академический аналитический хаб</span>
+                    <span class="text-xs text-stone-700 dark:text-slate-300" id="txt-hub-sub">AlmaU • Урбанистика и Сити-менеджмент</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <!-- Переключатель Темы -->
+                <button onclick="toggleTheme()" class="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-stone-800 dark:text-amber-300 text-xs font-bold transition-all border border-stone-300 dark:border-slate-700 flex items-center space-x-1.5 rounded-sm cursor-pointer">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    <span id="txt-theme-btn">Тёмная</span>
+                </button>
+
+                <!-- Переключатель Языка -->
+                <button onclick="toggleLanguage()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-900 font-black text-xs transition-all border border-amber-600 flex items-center space-x-1.5 rounded-sm shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="lang-btn-text">RU / EN</span>
+                </button>
+
+                <!-- Ссылка на Глоссарий -->
+                <a href="glossary-urban.html" class="px-3 py-1.5 bg-stone-800 hover:bg-stone-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold transition-all border border-stone-900 dark:border-slate-600 flex items-center space-x-1.5 rounded-sm shadow-sm">
+                    <i class="fa-solid fa-book-open text-amber-400"></i>
+                    <span id="txt-nav-glossary">Глоссарий</span>
+                </a>
+
+                <!-- Главный хаб -->
+                <a href="index.html" class="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-stone-800 dark:text-slate-200 text-xs font-semibold transition-all border border-stone-300 dark:border-slate-700 flex items-center space-x-1.5 rounded-sm">
+                    <i class="fa-solid fa-arrow-left text-brand-red"></i>
+                    <span id="txt-main-hub">Главный хаб</span>
+                </a>
+
+                <div class="border-l border-stone-300 dark:border-slate-700 pl-3 ml-1 hidden sm:block">
+                    <img src="https://ogaydv-prog.github.io/Industrial-Economics/almau.jpg" alt="AlmaU Logo" class="h-9 w-auto object-contain bg-white p-0.5 border border-stone-200 rounded-sm">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBHEADER -->
+    <div class="bg-stone-100 dark:bg-[#1b1f27] border-b border-stone-200 dark:border-slate-800 py-2 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1 text-xs text-stone-600 dark:text-slate-400">
+            <span class="font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate text-brand-red animate-spin" style="animation-duration: 6s;"></i>
+                <span id="txt-briefing-tag">Еженедельный урбанистический брифинг</span>
+            </span>
+            <span class="serif italic" id="txt-schedule-tag">Подборка материалов для лекций и дискуссий (AlmaU)</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="border-b-2 border-stone-900 dark:border-slate-200 pb-6 mb-8">
+            <span class="text-xs font-extrabold text-brand-red uppercase tracking-widest block mb-1" id="txt-section-tag">Новости и аналитика городов</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white serif leading-tight" id="txt-main-title">
+                Города на этой неделе: Транспорт, архитектура и устойчивое развитие
+            </h1>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-slate-400 mt-2 max-w-4xl leading-relaxed serif" id="txt-main-desc">
+                Агрегированные новости урбанистики, городских реформ и пространственного планирования от ведущих мировых изданий.
+            </p>
+        </div>
+
+        <!-- СЕТКА НОВОСТЕЙ -->
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Карточка 1 -->
+            <div class="space-y-3 border-t-2 border-stone-900 dark:border-slate-500 pt-4 pb-5 px-4 bg-white dark:bg-[#161920] border-x border-b border-stone-200 dark:border-slate-800 rounded-b-sm flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-widest">ArchDaily</span>
+                    <h3 class="text-lg font-bold text-stone-900 dark:text-white serif leading-snug mt-1" id="news1-title">
+                        Архитектура и устойчивая городская среда: главные проекты года
+                    </h3>
+                    <p class="text-xs text-stone-600 dark:text-slate-300 leading-relaxed mt-2" id="news1-desc">
+                        Обзор мировых практик плейсмейкинга, адаптивного повторного использования зданий (redevelopment) и создания зеленых поясов...
+                    </p>
+                </div>
+                <div class="pt-4 font-sans">
+                    <a href="https://www.archdaily.com/tag/urbanism" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-red font-bold hover:underline flex items-center space-x-1">
+                        <span id="news1-link">Читать на ArchDaily →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="space-y-3 border-t-2 border-stone-900 dark:border-slate-500 pt-4 pb-5 px-4 bg-white dark:bg-[#161920] border-x border-b border-stone-200 dark:border-slate-800 rounded-b-sm flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-widest">Bloomberg CityLab</span>
+                    <h3 class="text-lg font-bold text-stone-900 dark:text-white serif leading-snug mt-1" id="news2-title">
+                        Транспортные реформы, микромобильность и экономика мегаполисов
+                    </h3>
+                    <p class="text-xs text-stone-600 dark:text-slate-300 leading-relaxed mt-2" id="news2-desc">
+                        Как города переосмысливают «дорожную диету», выделенные полосы и концепцию 15-минутного города для снижения пробок...
+                    </p>
+                </div>
+                <div class="pt-4 font-sans">
+                    <a href="https://www.bloomberg.com/citylab" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-red font-bold hover:underline flex items-center space-x-1">
+                        <span id="news2-link">Читать на CityLab →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="space-y-3 border-t-2 border-stone-900 dark:border-slate-500 pt-4 pb-5 px-4 bg-white dark:bg-[#161920] border-x border-b border-stone-200 dark:border-slate-800 rounded-b-sm flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-widest">UN-Habitat</span>
+                    <h3 class="text-lg font-bold text-stone-900 dark:text-white serif leading-snug mt-1" id="news3-title">
+                        Глобальная повестка ООН по устойчивому развитию городов
+                    </h3>
+                    <p class="text-xs text-stone-600 dark:text-slate-300 leading-relaxed mt-2" id="news3-desc">
+                        Отчеты о доступном жилье, климате, борьбе с «островами тепла» и инклюзивной безбарьерной среде в растущих агломерациях...
+                    </p>
+                </div>
+                <div class="pt-4 font-sans">
+                    <a href="https://unhabitat.org/news" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-red font-bold hover:underline flex items-center space-x-1">
+                        <span id="news3-link">Читать на UN-Habitat →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 dark:bg-[#090b0e] text-stone-400 py-8 border-t-4 border-brand-red mt-12 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="brand-red text-white font-black px-2 py-1 text-sm serif">The Сити Менеджмент</span>
+                <span id="txt-footer-brand">Аналитический хаб по урбанистике • Almaty Management University</span>
+            </div>
+            <p class="text-stone-500 text-center md:text-right" id="txt-footer-sub">
+                Курс «Урбанистика / Сити-менеджмент» • 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'ru';
+
+        const i18n = {
+            ru: {
+                hubTitle: 'Академический аналитический хаб',
+                hubSub: 'AlmaU • Урбанистика и Сити-менеджмент',
+                navGlossary: 'Глоссарий',
+                mainHub: 'Главный хаб',
+                briefingTag: 'Еженедельный урбанистический брифинг',
+                scheduleTag: 'Подборка материалов для лекций и дискуссий (AlmaU)',
+                sectionTag: 'Новости и аналитика городов',
+                mainTitle: 'Города на этой неделе: Транспорт, архитектура и устойчивое развитие',
+                mainDesc: 'Агрегированные новости урбанистики, городских реформ и пространственного планирования от ведущих мировых изданий.',
+                news1Title: 'Архитектура и устойчивая городская среда: главные проекты года',
+                news1Desc: 'Обзор мировых практик плейсмейкинга, адаптивного повторного использования зданий (redevelopment) и создания зеленых поясов...',
+                news1Link: 'Читать на ArchDaily →',
+                news2Title: 'Транспортные реформы, микромобильность и экономика мегаполисов',
+                news2Desc: 'Как города переосмысливают «дорожную диету», выделенные полосы и концепцию 15-минутного города для снижения пробок...',
+                news2Link: 'Читать на CityLab →',
+                news3Title: 'Глобальная повестка ООН по устойчивому развитию городов',
+                news3Desc: 'Отчеты о доступном жилье, климате, борьбе с «островами тепла» и инклюзивной безбарьерной среде в растущих агломерациях...',
+                news3Link: 'Читать на UN-Habitat →',
+                footerBrand: 'Аналитический хаб по урбанистике • Almaty Management University',
+                footerSub: 'Курс «Урбанистика / Сити-менеджмент» • 2026',
+                themeDark: 'Тёмная',
+                themeLight: 'Светлая'
+            },
+            en: {
+                hubTitle: 'Academic Intelligence Hub',
+                hubSub: 'AlmaU • Urban Studies & City Management',
+                navGlossary: 'Glossary',
+                mainHub: 'Main Hub',
+                briefingTag: 'Weekly Urbanism Briefing',
+                scheduleTag: 'Curated Materials for Lectures & Discussions (AlmaU)',
+                sectionTag: 'Urban News & Analysis',
+                mainTitle: 'Cities This Week: Transit, Architecture & Sustainability',
+                mainDesc: 'Curated urbanism news, city policy reforms, and spatial planning insights from leading global publications.',
+                news1Title: 'Architecture & Sustainable Urbanism: Key Projects of the Year',
+                news1Desc: 'Overview of global placemaking practices, adaptive reuse redevelopment, and green belt strategies...',
+                news1Link: 'Read on ArchDaily →',
+                news2Title: 'Transit Reforms, Micromobility & Metropolitan Economics',
+                news2Desc: 'How cities rethink road diets, dedicated bus lanes, and 15-minute city planning to cut congestion...',
+                news2Link: 'Read on CityLab →',
+                news3Title: 'UN Global Agenda for Sustainable Urban Development',
+                news3Desc: 'Reports on affordable housing, urban heat islands, and inclusive barrier-free environments in growing metros...',
+                news3Link: 'Read on UN-Habitat →',
+                footerBrand: 'Urbanism Analytics Hub • Almaty Management University',
+                footerSub: 'Urbanism / City Management Course • 2026',
+                themeDark: 'Dark',
+                themeLight: 'Light'
+            }
+        };
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const btnText = document.getElementById('txt-theme-btn');
+            const l = i18n[currentLang];
+
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun';
+                btnText.innerText = l.themeLight;
+            } else {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon';
+                btnText.innerText = l.themeDark;
+            }
+            localStorage.setItem('urban_theme', theme);
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            const l = i18n[currentLang];
+
+            document.getElementById('txt-hub-title').innerText = l.hubTitle;
+            document.getElementById('txt-hub-sub').innerText = l.hubSub;
+            document.getElementById('txt-nav-glossary').innerText = l.navGlossary;
+            document.getElementById('txt-main-hub').innerText = l.mainHub;
+            document.getElementById('txt-briefing-tag').innerText = l.briefingTag;
+            document.getElementById('txt-schedule-tag').innerText = l.scheduleTag;
+            document.getElementById('txt-section-tag').innerText = l.sectionTag;
+            document.getElementById('txt-main-title').innerText = l.mainTitle;
+            document.getElementById('txt-main-desc').innerText = l.mainDesc;
+            document.getElementById('news1-title').innerText = l.news1Title;
+            document.getElementById('news1-desc').innerText = l.news1Desc;
+            document.getElementById('news1-link').innerText = l.news1Link;
+            document.getElementById('news2-title').innerText = l.news2Title;
+            document.getElementById('news2-desc').innerText = l.news2Desc;
+            document.getElementById('news2-link').innerText = l.news2Link;
+            document.getElementById('news3-title').innerText = l.news3Title;
+            document.getElementById('news3-desc').innerText = l.news3Desc;
+            document.getElementById('news3-link').innerText = l.news3Link;
+            document.getElementById('txt-footer-brand').innerText = l.footerBrand;
+            document.getElementById('txt-footer-sub').innerText = l.footerSub;
+
+            applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('urban_theme') || 'light';
+            applyTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

@@ -33,17 +33,15 @@
             object-fit: contain;
             z-index: 100;
             border-radius: 10px;
+            border: 2px solid transparent;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
                         box-shadow 0.3s ease,
-                        outline-color 0.3s ease;
-            outline: 2px solid transparent;
-            outline-offset: 0;
+                        border-color 0.25s ease;
         }
 
         .top-left-logo:hover {
             transform: translateY(-3px) scale(1.06);
-            outline: 3px solid #001e50;
-            outline-offset: 0;
+            border-color: #001e50;
             box-shadow: 0 10px 22px rgba(0, 30, 80, 0.18);
         }
 
@@ -90,21 +88,30 @@
             display: block;
             text-decoration: none;
             background: #ffffff;
-            border: none;
+            border: 2px solid #e2e8f0;
             padding: 0;
             border-radius: 16px;
-            overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
                         box-shadow 0.3s ease,
-                        outline-color 0.25s ease;
+                        border-color 0.25s ease;
             width: 180.5px;
             height: 237.5px;
             position: relative;
             flex-shrink: 0;
             cursor: pointer;
-            outline: 2px solid #e2e8f0;
-            outline-offset: 0;
+        }
+
+        /* Рамка прижата ровно по размерам карточки и увеличивается вместе с ней */
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            border: 3.5px solid #001e50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
         }
 
         .card img {
@@ -112,15 +119,23 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            border-radius: 16px;
+            border-radius: 14px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* Рамка при наведении вплотную 1-в-1 без зазоров и обрезок */
         .card:hover {
-            transform: translateY(-8px) scale(1.04);
-            outline: 3.5px solid #001e50;
-            outline-offset: 0;
-            box-shadow: 0 16px 32px rgba(0, 30, 80, 0.20);
+            transform: translateY(-8px) scale(1.06);
+            border-color: #001e50;
+            box-shadow: 0 18px 34px rgba(0, 30, 80, 0.22);
+            z-index: 5;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover img {
+            transform: scale(1.02);
         }
 
         .card.disabled {
@@ -130,8 +145,12 @@
 
         .card.disabled:hover {
             transform: none;
-            outline: 2px solid #e2e8f0;
+            border-color: #e2e8f0;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .card.disabled:hover::after {
+            opacity: 0;
         }
 
         /* Уменьшенный, слегка серый подвал */
@@ -201,8 +220,12 @@
                 border-radius: 12px;
             }
 
-            .card img {
+            .card::after {
                 border-radius: 12px;
+            }
+
+            .card img {
+                border-radius: 10px;
             }
 
             footer {
@@ -228,7 +251,7 @@
         <h1>СИТИ МЕНЕДЖМЕНТ И УПРАВЛЕНИЕ ГОРОДСКИМИ ПРОЕКТАМИ</h1>
         <p class="subtitle">
             Интерактивный учебный хаб | УиСМ | 2027 <br>
-            Алматы Менеджмент Университет 
+            Алматы Менеджмент Университет (AlmaU)
         </p>
     </header>
 

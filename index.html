@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд курса Сити менеджмент и управление городскими проектами | AlmaU</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Логотип AlmaU в крайнем левом верхнем углу */
+        .top-left-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            z-index: 100;
+            border-radius: 10px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        box-shadow 0.3s ease,
+                        outline-color 0.3s ease;
+            outline: 2px solid transparent;
+            outline-offset: 0;
+        }
+
+        .top-left-logo:hover {
+            transform: translateY(-3px) scale(1.06);
+            outline: 3px solid #001e50;
+            outline-offset: 0;
+            box-shadow: 0 10px 22px rgba(0, 30, 80, 0.18);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1150px;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 30px;
+            padding: 0 70px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #001e50;
+            margin-bottom: 12px;
+            margin-top: 5px;
+            letter-spacing: 0.4px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #555555;
+            max-width: 720px;
+            line-height: 1.5;
+            margin: 0 auto;
+        }
+
+        /* Сетка карточек */
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1150px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 30px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            background: #ffffff;
+            border: none;
+            padding: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        box-shadow 0.3s ease,
+                        outline-color 0.25s ease;
+            width: 190px;
+            height: 250px;
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+            outline: 2px solid #e2e8f0;
+            outline-offset: 0;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+        }
+
+        /* Рамка при наведении вплотную 1-в-1 без зазоров и обрезок */
+        .card:hover {
+            transform: translateY(-8px) scale(1.04);
+            outline: 3.5px solid #001e50;
+            outline-offset: 0;
+            box-shadow: 0 16px 32px rgba(0, 30, 80, 0.20);
+        }
+
+        .card.disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .card.disabled:hover {
+            transform: none;
+            outline: 2px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Уменьшенный, слегка серый подвал */
+        footer {
+            margin-top: auto;
+            font-size: 11px;
+            color: #a8b2be;
+            padding-top: 28px;
+            padding-bottom: 18px;
+            text-align: center;
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        /* АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ */
+        @media (max-width: 900px) {
+            .top-left-logo {
+                position: static;
+                display: block;
+                margin: 0 auto 12px auto;
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-container {
+                padding: 0 10px;
+            }
+        }
+
+        /* АДАПТАЦИЯ ДЛЯ СМАРТФОНОВ: логотип и текст по центру, карточки ровно в 2 ряда */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px 10px;
+            }
+
+            .header-container {
+                margin-top: 0;
+                margin-bottom: 18px;
+                padding: 0 4px;
+            }
+
+            h1 {
+                font-size: clamp(19px, 5.2vw, 24px);
+                margin-top: 0;
+                margin-bottom: 6px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+                line-height: 1.4;
+                padding: 0 4px;
+            }
+
+            .grid-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding-bottom: 18px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .card {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 190 / 250;
+                border-radius: 12px;
+            }
+
+            .card img {
+                border-radius: 12px;
+            }
+
+            footer {
+                font-size: 10px;
+                padding-top: 14px;
+                padding-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .grid-container {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Логотип AlmaU: слева на ПК, по центру на смартфонах -->
+    <img src="almau.jpg" alt="AlmaU Logo" class="top-left-logo">
+
+    <header class="header-container">
+        <h1>СИТИ МЕНЕДЖМЕНТ И УПРАВЛЕНИЕ ГОРОДСКИМИ ПРОЕКТАМИ</h1>
+        <p class="subtitle">
+            Интерактивный учебный хаб | У и СМ 2027 <br>
+            Алматы Менеджмент Университет (AlmaU)
+        </p>
+    </header>
+
+    <main class="grid-container">
+        <!-- 1. Темы курса -->
+        <a href="#" class="card" title="Темы курса">
+            <img src="pic-topics.png" alt="Темы курса">
+        </a>
+
+        <!-- 2. Силлабус -->
+        <a href="#" class="card" title="Силлабус">
+            <img src="pic-sillabus.png" alt="Силлабус">
+        </a>
+
+        <!-- 3. Глоссарий -->
+        <a href="urban-glosary.html" class="card" title="Глоссарий">
+            <img src="pic-glossary.png" alt="Глоссарий">
+        </a>
+
+        <!-- 4. Новости -->
+        <a href="news-urban.html" class="card" title="Новости">
+            <img src="pic-news.png" alt="Новости">
+        </a>
+
+        <!-- 5. Литература и чтение -->
+        <a href="#" class="card" title="Литература и чтение">
+            <img src="pic-reading.png" alt="Литература и чтение">
+        </a>
+
+        <!-- 6. Видеоматериалы -->
+        <a href="#" class="card" title="Видеоматериалы">
+            <img src="pic-video.png" alt="Видеоматериалы">
+        </a>
+
+        <!-- 7. Рубежный контроль 1 -->
+        <a href="#" class="card" title="Рубежный контроль 1">
+            <img src="pic-mc1.png" alt="Рубежный контроль 1">
+        </a>
+
+        <!-- 8. Рубежный контроль 2 -->
+        <a href="#" class="card" title="Рубежный контроль 2">
+            <img src="pic-mc2.png" alt="Рубежный контроль 2">
+        </a>
+
+        <!-- 9. Финальный экзамен -->
+        <a href="#" class="card" title="Финальный экзамен">
+            <img src="pic-exam.png" alt="Финальный экзамен">
+        </a>
+
+        <!-- 10. Оценивание и критерии -->
+        <a href="#" class="card" title="Оценивание и критерии">
+            <img src="pic-grade.png" alt="Оценивание и критерии">
+        </a>
+    </main>
+
+    <footer>
+        <p>Разработано для студентов У и СМ | Курс: Сити менеджмент и управление городскими проектами</p>
+        <p>© Almaty Management University | Школа цифровых технологий и экономики | 2027</p>
+    </footer>
+
+</body>
+</html>

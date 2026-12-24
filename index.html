@@ -32,17 +32,15 @@
             height: 55px;
             object-fit: contain;
             z-index: 100;
-            border-radius: 10px;
-            border: 2px solid transparent;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                        box-shadow 0.3s ease,
-                        border-color 0.25s ease;
+            border-radius: 12px;
+            box-shadow: 0 0 0 2px transparent;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        box-shadow 0.2s ease;
         }
 
         .top-left-logo:hover {
             transform: translateY(-3px) scale(1.06);
-            border-color: #001e50;
-            box-shadow: 0 10px 22px rgba(0, 30, 80, 0.18);
+            box-shadow: 0 0 0 3px #001e50, 0 10px 22px rgba(0, 30, 80, 0.18);
         }
 
         .header-container {
@@ -88,13 +86,13 @@
             display: block;
             text-decoration: none;
             background: #ffffff;
-            border: 2px solid #e2e8f0;
+            border: none;
             padding: 0;
             border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                        box-shadow 0.3s ease,
-                        border-color 0.25s ease;
+            overflow: hidden;
+            box-shadow: 0 0 0 2px #e2e8f0, 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        box-shadow 0.2s ease;
             width: 180.5px;
             height: 237.5px;
             position: relative;
@@ -102,40 +100,19 @@
             cursor: pointer;
         }
 
-        /* Рамка прижата ровно по размерам карточки и увеличивается вместе с ней */
-        .card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            border: 3.5px solid #001e50;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-
         .card img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: fill;
             display: block;
-            border-radius: 14px;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 16px;
         }
 
+        /* Рамка строго по размеру карточки, увеличивается вместе с ней */
         .card:hover {
-            transform: translateY(-8px) scale(1.06);
-            border-color: #001e50;
-            box-shadow: 0 18px 34px rgba(0, 30, 80, 0.22);
+            transform: translateY(-7px) scale(1.06);
+            box-shadow: 0 0 0 3.5px #001e50, 0 18px 34px rgba(0, 30, 80, 0.22);
             z-index: 5;
-        }
-
-        .card:hover::after {
-            opacity: 1;
-        }
-
-        .card:hover img {
-            transform: scale(1.02);
         }
 
         .card.disabled {
@@ -145,12 +122,7 @@
 
         .card.disabled:hover {
             transform: none;
-            border-color: #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .card.disabled:hover::after {
-            opacity: 0;
+            box-shadow: 0 0 0 2px #e2e8f0, 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
         /* Уменьшенный, слегка серый подвал */
@@ -220,12 +192,8 @@
                 border-radius: 12px;
             }
 
-            .card::after {
-                border-radius: 12px;
-            }
-
             .card img {
-                border-radius: 10px;
+                border-radius: 12px;
             }
 
             footer {

@@ -33,14 +33,16 @@
             object-fit: contain;
             z-index: 100;
             border-radius: 12px;
-            box-shadow: 0 0 0 2px transparent;
+            border: 1.5px solid #cbd5e1;
             transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        border-color 0.2s ease,
                         box-shadow 0.2s ease;
         }
 
         .top-left-logo:hover {
             transform: translateY(-3px) scale(1.06);
-            box-shadow: 0 0 0 3px #001e50, 0 10px 22px rgba(0, 30, 80, 0.18);
+            border-color: #001e50;
+            box-shadow: 0 0 0 2px rgba(0, 30, 80, 0.16), 0 10px 22px rgba(0, 30, 80, 0.18);
         }
 
         .header-container {
@@ -86,12 +88,13 @@
             display: block;
             text-decoration: none;
             background: #ffffff;
-            border: none;
+            border: 1.5px solid #cbd5e1;
             padding: 0;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 0 0 2px #e2e8f0, 0 4px 12px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        border-color 0.2s ease,
                         box-shadow 0.2s ease;
             width: 180.5px;
             height: 237.5px;
@@ -105,13 +108,16 @@
             height: 100%;
             object-fit: fill;
             display: block;
-            border-radius: 16px;
+            border-radius: 14.5px;
         }
 
-        /* Рамка строго по размеру карточки, увеличивается вместе с ней */
+        /* Чёткая синяя рамка + мягкая подсветка при наведении */
         .card:hover {
             transform: translateY(-7px) scale(1.06);
-            box-shadow: 0 0 0 3.5px #001e50, 0 18px 34px rgba(0, 30, 80, 0.22);
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 2.5px rgba(29, 78, 216, 0.28),
+                        0 0 18px rgba(29, 78, 216, 0.22),
+                        0 18px 34px rgba(0, 30, 80, 0.22);
             z-index: 5;
         }
 
@@ -122,7 +128,8 @@
 
         .card.disabled:hover {
             transform: none;
-            box-shadow: 0 0 0 2px #e2e8f0, 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
         /* Уменьшенный, слегка серый подвал */
@@ -193,7 +200,7 @@
             }
 
             .card img {
-                border-radius: 12px;
+                border-radius: 10.5px;
             }
 
             footer {
@@ -229,10 +236,10 @@
             <img src="pic-topics.png" alt="Темы курса">
         </a>
 
-       <!-- 2. Силлабус -->
-<a href="urban-syllabus.html" class="card" title="Силлабус">
-    <img src="pic-sillabus.png" alt="Силлабус">
-</a>
+        <!-- 2. Силлабус -->
+        <a href="urban-syllabus.html" class="card" title="Силлабус">
+            <img src="pic-sillabus.png" alt="Силлабус">
+        </a>
 
         <!-- 3. Глоссарий -->
         <a href="urban-glosary.html" class="card" title="Глоссарий">
@@ -244,11 +251,10 @@
             <img src="pic-news.png" alt="Новости">
         </a>
 
-      <!-- 5. Литература и чтение -->
-<a href="co-cities.pdf" target="_blank" class="card" title="Литература и чтение">
-    <img src="pic-reading.png" alt="Литература и чтение">
-</a>
-
+        <!-- 5. Литература и чтение -->
+        <a href="co-cities.pdf" target="_blank" class="card" title="Литература и чтение">
+            <img src="pic-reading.png" alt="Литература и чтение">
+        </a>
 
         <!-- 6. Видеоматериалы -->
         <a href="#" class="card" title="Видеоматериалы">
